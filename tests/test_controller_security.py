@@ -237,6 +237,11 @@ class ControllerAccessControlTests(unittest.TestCase):
                 self.assertTrue(record["address"].strip())
                 self.assertIsInstance(record.get("status"), str)
                 self.assertTrue(record["status"].strip())
+                self.assertEqual(
+                    set(record),
+                    {"address", "status"},
+                    "The committed public fallback must contain only approved public fields.",
+                )
 
         view = (ROOT / "Views" / "PublicProperties" / "Index.cshtml").read_text(encoding="utf-8-sig")
         self.assertIn("may not reflect real-time availability", view)
