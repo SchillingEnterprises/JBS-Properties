@@ -80,6 +80,10 @@ namespace John_Baxter_Schilling.Controllers
 
         private JsonResult FeedUnavailable()
         {
+            // Do not let a transient archive failure be cached as a fresh public feed response.
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetMaxAge(TimeSpan.Zero);
             Response.StatusCode = 503;
             Response.TrySkipIisCustomErrors = true;
             return Json(

@@ -321,6 +321,9 @@ class PublicPortfolioFailureBoundaryTests(unittest.TestCase):
         self.assertIn("return new HttpStatusCodeResult(503", index_action)
         self.assertIn("return FeedUnavailable()", feed_action)
         self.assertIn("Response.StatusCode = 503", failure_response)
+        self.assertIn("Response.Cache.SetCacheability(HttpCacheability.NoCache)", failure_response)
+        self.assertIn("Response.Cache.SetNoStore()", failure_response)
+        self.assertIn("Response.Cache.SetMaxAge(TimeSpan.Zero)", failure_response)
         self.assertIn('error = "Public property data is temporarily unavailable."', failure_response)
         self.assertNotIn("Exception.Message", failure_response)
 
