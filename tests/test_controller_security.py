@@ -52,6 +52,71 @@ class ControllerAccessControlTests(unittest.TestCase):
         self.assertTrue(package_manifest.is_file())
         self.assertTrue(ET.parse(package_manifest).getroot().findall("package"))
 
+    def test_updated_nuget_packages_match_project_references_and_view_binding_redirects(self):
+        packages = ET.parse(ROOT / "packages.config").getroot()
+        versions = {
+            item.attrib["id"]: item.attrib["version"]
+            for item in packages.findall("package")
+        }
+        expected_packages = {
+            "Microsoft.Identity.Client": "4.93.0",
+            "Microsoft.Identity.Client.Extensions.Msal": "4.93.0",
+            "Microsoft.IdentityModel.Abstractions": "8.25.0",
+            "System.Xml.ReaderWriter": "4.3.1",
+        }
+        for package, expected in expected_packages.items():
+            with self.subTest(package=package):
+                self.assertEqual(versions.get(package), expected)
+
+        project = ET.parse(ROOT / "JBS_Properties.csproj").getroot()
+        ns = {"msbuild": "http://schemas.microsoft.com/developer/msbuild/2003"}
+        references = {
+            item.attrib["Include"].split(",", 1)[0]: item
+            for item in project.findall(".//msbuild:Reference", ns)
+            if item.attrib.get("Include")
+        }
+        expected_references = {
+            "Microsoft.Identity.Client": (
+                "4.93.0.0",
+                r"..\packages\Microsoft.Identity.Client.4.93.0\lib\net472\Microsoft.Identity.Client.dll",
+            ),
+            "Microsoft.Identity.Client.Extensions.Msal": (
+                "4.93.0.0",
+                r"..\packages\Microsoft.Identity.Client.Extensions.Msal.4.93.0\lib\netstandard2.0\Microsoft.Identity.Client.Extensions.Msal.dll",
+            ),
+            "Microsoft.IdentityModel.Abstractions": (
+                "8.25.0.0",
+                r"..\packages\Microsoft.IdentityModel.Abstractions.8.25.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll",
+            ),
+        }
+        for name, (version, hint_path) in expected_references.items():
+            with self.subTest(reference=name):
+                reference = references[name]
+                self.assertIn(f"Version={version}", reference.attrib["Include"])
+                self.assertEqual(reference.find("msbuild:HintPath", ns).text, hint_path)
+
+        xml_reference = references["System.Xml.ReaderWriter"]
+        self.assertIn("Version=4.1.0.0", xml_reference.attrib["Include"])
+        self.assertEqual(
+            xml_reference.find("msbuild:HintPath", ns).text,
+            r"..\packages\System.Xml.ReaderWriter.4.3.1\lib\net46\System.Xml.ReaderWriter.dll",
+        )
+        self.assertEqual(xml_reference.find("msbuild:Private", ns).text, "True")
+
+        help_config = ET.parse(ROOT / "Areas" / "HelpPage" / "Views" / "Web.config").getroot()
+        asm_ns = {"asm": "urn:schemas-microsoft-com:asm.v1"}
+        redirects = {
+            item.find("asm:assemblyIdentity", asm_ns).attrib["name"]:
+            item.find("asm:bindingRedirect", asm_ns).attrib["newVersion"]
+            for item in help_config.findall(".//asm:dependentAssembly", asm_ns)
+            if item.find("asm:assemblyIdentity", asm_ns) is not None
+            and item.find("asm:bindingRedirect", asm_ns) is not None
+        }
+        self.assertEqual(redirects.get("Microsoft.Identity.Client"), "4.93.0.0")
+        self.assertEqual(redirects.get("Microsoft.Identity.Client.Extensions.Msal"), "4.93.0.0")
+        self.assertEqual(redirects.get("Microsoft.IdentityModel.Abstractions"), "8.25.0.0")
+        self.assertEqual(redirects.get("WebGrease"), "1.6.5135.21930")
+
     def test_unused_restsharp_package_is_not_restored_or_referenced(self):
         project = ET.parse(ROOT / "JBS_Properties.csproj").getroot()
         project_ns = {"msbuild": "http://schemas.microsoft.com/developer/msbuild/2003"}
