@@ -1,5 +1,7 @@
 # JBS Properties
 
+[![CI](https://github.com/SchillingEnterprises/JBS-Properties/actions/workflows/dotnet.yml/badge.svg)](https://github.com/SchillingEnterprises/JBS-Properties/actions/workflows/dotnet.yml)
+
 A legacy ASP.NET MVC / Entity Framework application for property records, accompanied by a separate Fitness Frog activity-tracking sample in the same repository.
 
 ## Repository contents
@@ -62,3 +64,15 @@ The classic MVC views use Bootstrap 5.3.9 with version-pinned jsDelivr assets an
 The property list, create/edit forms, details view, deletion confirmation, and shared navigation use Bootstrap 5 responsive components and `data-bs-*` attributes. The create/edit forms share one partial to keep their fields aligned. Server-side MVC validation and anti-forgery protection remain enabled; the legacy client-validation bundle was not present in the repository and is not falsely advertised as active.
 
 Bootstrap CDN version and SRI values must be updated together. The browser will reject a mismatched asset. See the [official Bootstrap 5.3 installation guide](https://getbootstrap.com/docs/5.3/getting-started/introduction/).
+
+## Tech stack
+
+ASP.NET MVC 5 · Entity Framework 6 · .NET Framework 4.8.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes small and reviewed, preserve historical/archival material unless a change explicitly targets it, never commit secrets or real `.env` values (use the example env file where one exists), and run the repository's existing checks before opening a pull request.
+
+## License
+
+Licensed under the [AGPL-3.0](LICENSE) license — see the `LICENSE` file for the full text.
