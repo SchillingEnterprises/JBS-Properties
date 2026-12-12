@@ -292,3 +292,17 @@ __pycache__/
 .env.*
 !.env.example
 !.env.*.example
+
+# --- Dec 2026 hygiene additions (secrets, caches, OS/editor/AI local state) ---
+!.env.sample
+!.env.template
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.claude/settings.local.json
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache*/
