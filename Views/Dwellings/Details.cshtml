@@ -1,61 +1,62 @@
-@model John_Baxter_Schilling.Data.Dwelling
+@model John_Baxter_Schilling.Models.DwellingViewModel
 
 @{
-    ViewBag.Title = "Property details";
-    var mapsBrowserKey = Environment.GetEnvironmentVariable("GOOGLE_MAPS_BROWSER_API_KEY");
+    ViewBag.Title = "Details";
 }
 
-<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-    <div>
-        <p class="text-uppercase text-secondary small fw-semibold mb-1">Portfolio</p>
-        <h1 class="h2 mb-1">Property details</h1>
-        <p class="text-secondary mb-0">@Model.OfficialAddress</p>
-    </div>
-    @Html.ActionLink("Edit property", "Edit", new { id = Model.Id }, new { @class = "btn btn-primary" })
-</div>
+<h2>Property details</h2>
 
-<div class="card">
-    <div class="card-header py-3">
-        <h2 class="h5 mb-0">Property and lease information</h2>
-    </div>
-    <div class="card-body p-4">
-        <div class="row g-4">
-            <div class="col-12 col-lg-7">
-                <dl class="row mb-0">
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.PropertyPurchaseAmount)</dt>
-                    <dd class="col-sm-7">@Html.DisplayFor(model => model.PropertyPurchaseAmount)</dd>
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.PurchaseDate)</dt>
-                    <dd class="col-sm-7">@Html.DisplayFor(model => model.PurchaseDate)</dd>
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.NamesOnLease)</dt>
-                    <dd class="col-sm-7">@Html.DisplayFor(model => model.NamesOnLease)</dd>
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.PhoneNumberForTennet)</dt>
-                    <dd class="col-sm-7">@Html.DisplayFor(model => model.PhoneNumberForTennet)</dd>
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.PrimaryTennetEmailAddress)</dt>
-                    <dd class="col-sm-7 text-break">@Html.DisplayFor(model => model.PrimaryTennetEmailAddress)</dd>
-                    <dt class="col-sm-5 text-secondary">@Html.DisplayNameFor(model => model.LeaseRenewalDate)</dt>
-                    <dd class="col-sm-7">@Html.DisplayFor(model => model.LeaseRenewalDate)</dd>
-                </dl>
-            </div>
-            <div class="col-12 col-lg-5">
-                <h3 class="h6">Location preview</h3>
-                @if (!String.IsNullOrWhiteSpace(mapsBrowserKey))
+<div class="row">
+    <div class="col-md-4">
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.OfficialAddress)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.OfficialAddress)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyAddressNumber)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyAddressNumber)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyStreetName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyStreetName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyCity)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyCity)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyPostalCode)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyPostalCode)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyPurchaseAmount)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyPurchaseAmount)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PurchaseDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PurchaseDate)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NamesOnLease)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NamesOnLease)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumberForTennet)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumberForTennet)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PrimaryTennetEmailAddress)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PrimaryTennetEmailAddress)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CurrentMonthlyRentAmountSignedForThisDwelling)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CurrentMonthlyRentAmountSignedForThisDwelling)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LeaseRenewalDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.LeaseRenewalDate)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Availability)</dt>
+            <dd class="col-sm-9">
+                @if (Model.Availability.HasValue)
                 {
-                    <img class="property-map-preview"
-                         src="@string.Format("https://maps.googleapis.com/maps/api/streetview?size=600x600&amp;location={0}&amp;key={1}", Uri.EscapeDataString(Model.OfficialAddress), Uri.EscapeDataString(mapsBrowserKey))"
-                         alt="Street view preview near @Model.OfficialAddress"
-                         loading="lazy" />
+                    <span class="badge @(Model.Availability.Value ? "bg-success" : "bg-secondary")">@(Model.Availability.Value ? "Available" : "Rented")</span>
                 }
                 else
                 {
-                    <div class="rounded-3 bg-light border p-4 text-secondary" role="status">
-                        Map preview is not configured for this environment.
-                    </div>
+                    <span class="badge bg-secondary">Unknown</span>
                 }
-            </div>
-        </div>
+            </dd>
+        </dl>
     </div>
-</div>
-
-<div class="d-flex gap-2 mt-4">
-    @Html.ActionLink("Back to properties", "Index", null, new { @class = "btn btn-outline-secondary" })
 </div>

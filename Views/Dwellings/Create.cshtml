@@ -1,26 +1,100 @@
-@model John_Baxter_Schilling.Data.Dwelling
+@model John_Baxter_Schilling.Models.DwellingViewModel
 
 @{
-    ViewBag.Title = "Add property";
+    ViewBag.Title = "Create";
 }
 
-<div class="mb-4">
-    <p class="text-uppercase text-secondary small fw-semibold mb-1">Portfolio</p>
-    <h1 class="h2 mb-1">Add property</h1>
-    <p class="text-secondary mb-0">Enter the dwelling details below.</p>
-</div>
+<h2>Create a new property record</h2>
 
-<div class="card">
-    <div class="card-body p-4">
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
-            @Html.Partial("_DwellingFormFields", Model)
-            <div class="d-flex flex-wrap gap-2 mt-4">
-                <button type="submit" class="btn btn-primary">Create property</button>
-                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-outline-secondary" })
+<div class="row">
+    <div class="col-md-6">
+        <form>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PropertyAddressNumber, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PropertyAddressNumber, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PropertyAddressNumber)
             </div>
-        }
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Availability, new { @class = "form-label" })
+                @Html.EditorFor(m => m.Availability, new { htmlAttributes = new { @class = "form-check-input" } })
+                @Html.ValidationMessageFor(m => m.Availability)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.CurrentlyRented, new { @class = "form-label" })
+                @Html.EditorFor(m => m.CurrentlyRented, new { htmlAttributes = new { @class = "form-check-input" } })
+                @Html.ValidationMessageFor(m => m.CurrentlyRented)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PropertyStreetName, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PropertyStreetName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PropertyStreetName)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PropertyCity, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PropertyCity, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PropertyCity)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PropertyPostalCode, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PropertyPostalCode, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PropertyPostalCode)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PropertyPurchaseAmount, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PropertyPurchaseAmount, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PropertyPurchaseAmount)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PurchaseDate, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PurchaseDate, "{0:yyyy-MM-dd}", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PurchaseDate)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.NamesOnLease, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.NamesOnLease, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.NamesOnLease)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PhoneNumberForTennet, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PhoneNumberForTennet, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PhoneNumberForTennet)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PrimaryTennetEmailAddress, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PrimaryTennetEmailAddress, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PrimaryTennetEmailAddress)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.LeaseRenewalDate, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.LeaseRenewalDate, "{0:yyyy-MM-dd}", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.LeaseRenewalDate)
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.StateAbbreviation, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.StateAbbreviation, "KY", new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(m => m.StateAbbreviation)
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+        </form>
     </div>
 </div>

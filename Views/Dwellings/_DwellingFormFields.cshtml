@@ -1,66 +1,90 @@
-@model John_Baxter_Schilling.Data.Dwelling
+@model John_Baxter_Schilling.Models.DwellingViewModel
 
-<div class="row g-3">
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PropertyAddressNumber, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PropertyAddressNumber, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PropertyAddressNumber, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PropertyStreetName, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PropertyStreetName, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PropertyStreetName, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PropertyCity, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PropertyCity, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PropertyCity, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PropertyPostalCode, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PropertyPostalCode, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PropertyPostalCode, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PropertyPurchaseAmount, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PropertyPurchaseAmount, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PropertyPurchaseAmount, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PurchaseDate, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PurchaseDate, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PurchaseDate, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.NamesOnLease, new { @class = "form-label" })
-        @Html.EditorFor(model => model.NamesOnLease, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.NamesOnLease, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.PhoneNumberForTennet, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PhoneNumberForTennet, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PhoneNumberForTennet, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12">
-        @Html.LabelFor(model => model.PrimaryTennetEmailAddress, new { @class = "form-label" })
-        @Html.EditorFor(model => model.PrimaryTennetEmailAddress, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.PrimaryTennetEmailAddress, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6">
-        @Html.LabelFor(model => model.LeaseRenewalDate, new { @class = "form-label" })
-        @Html.EditorFor(model => model.LeaseRenewalDate, new { htmlAttributes = new { @class = "form-control" } })
-        @Html.ValidationMessageFor(model => model.LeaseRenewalDate, "", new { @class = "text-danger small" })
-    </div>
-    <div class="col-12 col-md-6 d-flex flex-wrap gap-4 align-items-end">
-        <div class="form-check">
-            @Html.EditorFor(model => model.Availability, new { htmlAttributes = new { @class = "form-check-input" } })
-            @Html.LabelFor(model => model.Availability, new { @class = "form-check-label" })
-            @Html.ValidationMessageFor(model => model.Availability, "", new { @class = "text-danger small d-block" })
+<div class="row">
+    <div class="col-md-6">
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PropertyAddressNumber, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PropertyAddressNumber, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PropertyAddressNumber)
         </div>
-        <div class="form-check">
-            @Html.EditorFor(model => model.CurrentlyRented, new { htmlAttributes = new { @class = "form-check-input" } })
-            @Html.LabelFor(model => model.CurrentlyRented, new { @class = "form-check-label" })
-            @Html.ValidationMessageFor(model => model.CurrentlyRented, "", new { @class = "text-danger small d-block" })
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Availability, new { @class = "form-label" })
+            @Html.EditorFor(m => m.Availability, new { htmlAttributes = new { @class = "form-check-input" } })
+            @Html.ValidationMessageFor(m => m.Availability)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.CurrentlyRented, new { @class = "form-label" })
+            @Html.EditorFor(m => m.CurrentlyRented, new { htmlAttributes = new { @class = "form-check-input" } })
+            @Html.ValidationMessageFor(m => m.CurrentlyRented)
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PropertyStreetName, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PropertyStreetName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PropertyStreetName)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PropertyCity, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PropertyCity, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PropertyCity)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PropertyPostalCode, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PropertyPostalCode, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PropertyPostalCode)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PropertyPurchaseAmount, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PropertyPurchaseAmount, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PropertyPurchaseAmount)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PurchaseDate, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PurchaseDate, "{0:yyyy-MM-dd}", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PurchaseDate)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.NamesOnLease, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.NamesOnLease, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.NamesOnLease)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PhoneNumberForTennet, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PhoneNumberForTennet, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PhoneNumberForTennet)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.PrimaryTennetEmailAddress, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.PrimaryTennetEmailAddress, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PrimaryTennetEmailAddress)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.CurrentMonthlyRentAmountSignedForThisDwelling)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.LeaseRenewalDate, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.LeaseRenewalDate, "{0:yyyy-MM-dd}", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.LeaseRenewalDate)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.StateAbbreviation, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.StateAbbreviation, "KY", new { @class = "form-control", @readonly = "readonly" })
+            @Html.ValidationMessageFor(m => m.StateAbbreviation)
         </div>
     </div>
 </div>

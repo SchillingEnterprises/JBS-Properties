@@ -1,4 +1,4 @@
-@model IEnumerable<John_Baxter_Schilling.Data.Dwelling>
+@model IEnumerable<John_Baxter_Schilling.Models.DwellingViewModel>
 
 @{
     ViewBag.Title = "Properties";
@@ -19,6 +19,7 @@
         <thead class="table-light">
             <tr>
                 <th scope="col">@Html.DisplayNameFor(model => model.OfficialAddress)</th>
+                <th scope="col">Availability</th>
                 <th scope="col">@Html.DisplayNameFor(model => model.LeaseRenewalDate)</th>
                 <th scope="col">@Html.DisplayNameFor(model => model.NamesOnLease)</th>
                 <th scope="col">@Html.DisplayNameFor(model => model.PhoneNumberForTennet)</th>
@@ -32,6 +33,16 @@
         {
             <tr>
                 <td class="fw-semibold property-address">@Html.DisplayFor(modelItem => item.OfficialAddress)</td>
+                <td>
+                    @if (item.Availability.HasValue)
+                    {
+                        @:<span class="badge @(item.Availability.Value ? "bg-success" : "bg-secondary")">@(item.Availability.Value ? "Available" : "Rented")</span>
+                    }
+                    else
+                    {
+                        @:<span class="badge bg-secondary">Unknown</span>
+                    }
+                </td>
                 <td>@Html.DisplayFor(modelItem => item.LeaseRenewalDate)</td>
                 <td>@Html.DisplayFor(modelItem => item.NamesOnLease)</td>
                 <td>@Html.DisplayFor(modelItem => item.PhoneNumberForTennet)</td>

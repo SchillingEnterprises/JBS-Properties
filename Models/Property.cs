@@ -3,6 +3,7 @@ namespace John_Baxter_Schilling.Data
     using System;
     using System.ComponentModel.DataAnnotations;
     using System.Data.Entity;
+    using System.Linq;
 
     public class Property : DbContext
     {
@@ -10,8 +11,11 @@ namespace John_Baxter_Schilling.Data
         // configuration file (App.config or Web.config). By default, this connection string targets the
         // 'John_Baxter_Schilling.Data.Property' database on your LocalDb instance.
         //
-        // If you wish to target a different database and/or database provider, modify the 'Property'
+        // If you wish to target a different database and/or database provider, modify the 'Property' 
         // connection string in the application configuration file.
+        //
+        // Note: Consider migrating to Entity Framework Core for better .NET 8 compatibility and 
+        // improved performance features.
         public Property()
             : base("name=Property")
         {
@@ -21,66 +25,163 @@ namespace John_Baxter_Schilling.Data
         // on configuring and using a Code First model, see http://go.microsoft.com/fwlink/?LinkId=390109.
 
         public virtual DbSet<Dwelling> Dwellings { get; set; }
+
+        /// <summary>
+        /// Configures the model creating before saving.
+        /// </summary>
+        /// <param name="modelBuilder">The builder being used to construct the model.</param>
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configure Dwelling entity
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.PropertyAddressNumber)
+                .IsRequired();
+
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.PropertyStreetName)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.PropertyCity)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.PropertyPostalCode)
+                .IsRequired();
+
+            // Configure the OfficialAddress computed property is read-only
+            // (EF will ignore it for insert/update since it's not a mapped property)
+
+            // Configure enum mapping
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.Availability)
+                .HasColumnType("bit");
+
+            modelBuilder.Entity<Dwelling>()
+                .Property(d => d.CurrentlyRented)
+                .HasColumnType("bit");
+        }
     }
 
     public class Dwelling
     {
+        /// <summary>
+        /// Unique identifier for the dwelling record.
+        /// </summary>
         public int Id { get; set; }
 
+        /// <summary>
+        /// Unit / address number portion of the property.
+        /// </summary>
         [Display(Name = "Unit / Address Number")]
+        [Required]
         public int PropertyAddressNumber { get; set; }
 
+        /// <summary>
+        /// Availability status of the property.
+        /// </summary>
         [Display(Name = "Availability?")]
         public bool? Availability { get; set; }
 
+        /// <summary>
+        /// Whether the property is currently rented.
+        /// </summary>
         [Display(Name = "Currently Rented?")]
         public bool? CurrentlyRented { get; set; }
 
+        /// <summary>
+        /// Street name portion of the property address.
+        /// </summary>
         [Display(Name = "Street")]
-        [DataType(DataType.Text)]
+        [Required]
+        [MaxLength(200)]
         public string PropertyStreetName { get; set; }
 
+        /// <summary>
+        /// City portion of the property address.
+        /// </summary>
         [Display(Name = "City")]
-        [DataType(DataType.Text)]
+        [Required]
+        [MaxLength(100)]
         public string PropertyCity { get; set; }
 
+        /// <summary>
+        /// Postal / zip code for the property.
+        /// </summary>
         [Display(Name = "Zip Code")]
-        [DataType(DataType.PostalCode)]
+        [Required]
         public int PropertyPostalCode { get; set; }
 
+        /// <summary>
+        /// Purchase price of the property.
+        /// </summary>
         [Display(Name = "Purchase Price")]
-        [DataType(DataType.Currency)]
         public int? PropertyPurchaseAmount { get; set; }
 
+        /// <summary>
+        /// Date when the property was purchased.
+        /// </summary>
         [Display(Name = "Date of Purchase")]
+        [Required]
         [DataType(DataType.Date)]
         public DateTime PurchaseDate { get; set; }
 
+        /// <summary>
+        /// Names of parties on the lease/agreement.
+        /// </summary>
         [Display(Name = "Names of Lease")]
-        [DataType(DataType.Text)]
+        [MaxLength(500)]
         public string NamesOnLease { get; set; }
 
+        /// <summary>
+        /// Tennet's phone number for contact.
+        /// </summary>
         [Display(Name = "Tennet's Phone Number")]
-        [DataType(DataType.PhoneNumber)]
+        [MaxLength(50)]
         public string PhoneNumberForTennet { get; set; }
 
+        /// <summary>
+        /// Tennet's email address for contact.
+        /// </summary>
         [Display(Name = "Tennet's Email")]
+        [MaxLength(256)]
         [DataType(DataType.EmailAddress)]
         public string PrimaryTennetEmailAddress { get; set; }
 
+        /// <summary>
+        /// Current monthly rent amount signed for this dwelling.
+        /// </summary>
         [Display(Name = "Cashflow Unit Amount per Cycle")]
-        [DataType(DataType.Currency)]
-        public short? CurrentMonthlyRentAmountSignedForThisDwelling;
+        public short? CurrentMonthlyRentAmountSignedForThisDwelling { get; set; }
 
+        /// <summary>
+        /// Lease renewal date.
+        /// </summary>
         [Display(Name = "Lease Renewal Date")]
         [DataType(DataType.Date)]
         public DateTime? LeaseRenewalDate { get; set; }
 
-        [Display(Name = "Notes")]
-        [DataType(DataType.MultilineText)]
-        protected string ProprietoryNotes { get; set; }
+        /// <summary>
+        /// State abbreviation (hardcoded to KY per business rules).
+        /// </summary>
+        [NotMapped]
+        public string StateAbbreviation => "KY";
 
-        public enum StateAbbreviation
+        /// <summary>
+        /// Computed official full address.
+        /// </summary>
+        [Display(Name = "Address")]
+        [MaxLength(300)]
+        public string OfficialAddress => $"{PropertyAddressNumber} {PropertyStreetName} {PropertyCity} {StateAbbreviation} {PropertyPostalCode}";
+
+        /// <summary>
+        /// Enum representing state abbreviations (kept for reference).
+        /// </summary>
+        public enum StateAbbreviationEnum
         {
             KY = 0,
             IN = 1,
@@ -144,20 +245,23 @@ namespace John_Baxter_Schilling.Data
             WI = 59,
             WV = 60,
             WY = 61
-        };
-
-        public string iStateAbbreviation
-        {
-            set
-            {
-                foreach (StateAbbreviation iStateAbbreviation in Enum.GetValues(typeof(StateAbbreviation)))
-                {
-                    iStateAbbreviation.ToString();
-                }
-            }
         }
+    }
 
-        [Display(Name = "Address")]
-        public string OfficialAddress => PropertyAddressNumber + " " + PropertyStreetName + " " + PropertyCity + " " + "KY" + " " + PropertyPostalCode;
+    /// <summary>
+    /// The complete allowlist of fields approved for anonymous property display.
+    /// Add a field only after reviewing its public-disclosure implications.
+    /// </summary>
+    public class PublicPropertyListing
+    {
+        /// <summary>
+        /// The formatted address string (public-safe, no tenant details).
+        /// </summary>
+        public string Address { get; set; }
+
+        /// <summary>
+        /// Current status of the property (e.g., "Available", "Rented").
+        /// </summary>
+        public string Status { get; set; }
     }
 }
