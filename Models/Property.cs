@@ -2,6 +2,7 @@ namespace John_Baxter_Schilling.Data
 {
     using System;
     using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
     using System.Data.Entity;
     using System.Linq;
 
