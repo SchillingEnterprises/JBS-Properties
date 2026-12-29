@@ -1,5 +1,12 @@
+/* ==========================================================================
+   JBS Properties — Site.css — CSS perfection pass, 2026-12-29
+   Bootstrap-adjacent shell: deep navy ink on cool surface, property cards/tables.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
 :root {
-    color-scheme: light;
+    color-scheme: light dark;
     --jbs-ink: #172a3a;
     --jbs-muted: #637381;
     --jbs-surface: #f4f7fa;
@@ -11,7 +18,7 @@ html {
 }
 
 body {
-    min-height: 100vh;
+    min-height: 100svh;
     padding-top: 4.75rem;
     background: var(--jbs-surface);
     color: var(--jbs-ink);
@@ -19,7 +26,7 @@ body {
 }
 
 .page-shell {
-    min-height: calc(100vh - 10rem);
+    min-height: calc(100svh - 10rem);
     padding-top: 2rem;
     padding-bottom: 2rem;
 }
@@ -105,3 +112,76 @@ body {
         padding: .65rem .75rem;
     }
 }
+
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #1d6fb8;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #172a3a; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
+}
+
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
+  :root {
+    --jbs-accent:#1d6fb8; --jbs-radius:.9rem;
+    --jbs-shadow:0 .5rem 1.75rem rgba(23,42,58,.10);
+  }
+  .page-shell { container-type: inline-size; container-name: shell; }
+  @container shell (max-width: 560px) {
+    .card { border-radius: .7rem; }
+    .property-map-preview { max-inline-size: 100%; }
+  }
+  .card { transition: box-shadow var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { box-shadow: var(--jbs-shadow); transform: translateY(-2px); }
+  }
+  .form-control, .form-select { accent-color: var(--jbs-accent); }
+  .form-check-input:checked { background-color: var(--jbs-accent); border-color: var(--jbs-accent); }
+  .table-responsive { overscroll-behavior-inline: contain; scrollbar-gutter: stable; }
+  .property-map-preview { inline-size: 100%; }
+  @media (prefers-color-scheme: dark) {
+    :root { --jbs-ink:#e6edf3; --jbs-muted:#a3b2bf; --jbs-surface:#101820; --jbs-border:#2a3a47; }
+    body { background: var(--jbs-surface); color: var(--jbs-ink); }
+    .navbar { background:#0b141d !important; }
+    .site-footer, .card, .card-header, .table-responsive { background:#16222d; color: var(--jbs-ink); }
+    .card, .table-responsive { border-color: var(--jbs-border); }
+    .table { --bs-table-bg: transparent; --bs-table-color: var(--jbs-ink); color: var(--jbs-ink); }
+    .form-control, .form-select { background:#0f1922; color: var(--jbs-ink); border-color: var(--jbs-border); }
+  }
+  @media print { .navbar, .site-footer, .skip-link { display: none !important; } body { padding-top: 0; } }
+

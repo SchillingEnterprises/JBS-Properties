@@ -15,7 +15,7 @@
 
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
     <p class="mb-0 text-secondary">@Model.Count() properties in this public snapshot</p>
-    @Html.ActionLink("View JSON feed", "Feed", "PublicProperties", null, new { @class = "btn btn-sm btn-outline-secondary" })
+    @Html.ActionLink("View JSON feed", "Feed", "PublicProperties", new { area = "" }, new { @class = "btn btn-sm btn-outline-secondary" })
 </div>
 
 @if (!Model.Any())
@@ -34,6 +34,11 @@ else
                         <p class="card-text mb-0">
                             <span class="badge text-bg-secondary">@property.Status</span>
                         </p>
+                    </div>
+                    <div class="card-footer text-body-secondary">
+                        <small>
+                            Public snapshot only - excludes tenant details, lease & purchase records
+                        </small>
                     </div>
                 </article>
             </div>

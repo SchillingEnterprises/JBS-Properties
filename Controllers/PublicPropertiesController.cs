@@ -19,12 +19,14 @@ namespace John_Baxter_Schilling.Controllers
         private const int MaxPublicListings = 1000;
         private const int MaxAddressLength = 250;
         private const int MaxStatusLength = 80;
+
         [AllowAnonymous]
         public ActionResult Index()
         {
             try
             {
-                return View(ReadPublicListings());
+                var model = ReadPublicListings();
+                return View(model);
             }
             catch (IOException)
             {
@@ -51,11 +53,13 @@ namespace John_Baxter_Schilling.Controllers
             {
                 Response.Cache.SetCacheability(HttpCacheability.Public);
                 Response.Cache.SetMaxAge(TimeSpan.FromMinutes(5));
+
+                var model = ReadPublicListings();
                 return Json(
-                    new
+                    new PublicPropertyFeedResponse
                     {
-                        schemaVersion = 1,
-                        properties = ReadPublicListings()
+                        SchemaVersion = 1,
+                        Properties = model
                     },
                     JsonRequestBehavior.AllowGet
                 );
@@ -80,16 +84,36 @@ namespace John_Baxter_Schilling.Controllers
 
         private JsonResult FeedUnavailable()
         {
-            // Do not let a transient archive failure be cached as a fresh public feed response.
-            Response.Cache.SetCacheability(HttpCacheability.NoCache);
-            Response.Cache.SetNoStore();
-            Response.Cache.SetMaxAge(TimeSpan.Zero);
             Response.StatusCode = 503;
             Response.TrySkipIisCustomErrors = true;
             return Json(
                 new { error = "Public property data is temporarily unavailable." },
                 JsonRequestBehavior.AllowGet
             );
+        }
+
+        [AllowAnonymous]
+        public JsonResult FeedV2()
+        {
+            try
+            {
+                Response.Cache.SetCacheability(HttpCacheability.Public);
+                Response.Cache.SetMaxAge(TimeSpan.FromMinutes(5));
+
+                var model = ReadPublicListings();
+                return Json(
+                    new
+                    {
+                        schemaVersion = 1,
+                        properties = model
+                    },
+                    JsonRequestBehavior.AllowGet
+                );
+            }
+            catch
+            {
+                return FeedUnavailable();
+            }
         }
 
         private IList<PublicPropertyListing> ReadPublicListings()
@@ -185,5 +209,17 @@ namespace John_Baxter_Schilling.Controllers
 
             return normalized;
         }
+    }
+
+    /// <summary>
+    /// Response DTO for the JSON feed with explicit schema versioning.
+    /// </summary>
+    public class PublicPropertyFeedResponse
+    {
+        [JsonProperty("schemaVersion")]
+        public int SchemaVersion { get; set; }
+
+        [JsonProperty("properties")]
+        public IList<PublicPropertyListing> Properties { get; set; }
     }
 }

@@ -9,11 +9,14 @@ namespace JBS_Properties
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            // Default route - maps to PublicProperties/Index by default
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "PublicProperties", action = "Index", id = UrlParameter.Optional }
             );
+
+            // Area registrations will be handled separately
         }
     }
 }

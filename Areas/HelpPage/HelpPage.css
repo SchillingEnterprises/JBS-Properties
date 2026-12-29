@@ -1,3 +1,10 @@
+/* ==========================================================================
+   JBS Properties — HelpPage.css — CSS perfection pass, 2026-12-29
+   API help tables/samples; fluid type, AA link blue, dark + print support.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
 .help-page h1,
 .help-page .h1,
 .help-page h2,
@@ -29,20 +36,20 @@
 .help-page-table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    text-align:start;
     margin: 0px 0px 20px 0px;
-    border-top: 1px solid #D4D4D4;
+    border-block-start: 1px solid #D4D4D4;
 }
 
 .help-page-table th {
-    text-align: left;
+    text-align:start;
     font-weight: bold;
-    border-bottom: 1px solid #D4D4D4;
+    border-block-end: 1px solid #D4D4D4;
     padding: 5px 6px 5px 6px;
 }
 
 .help-page-table td {
-    border-bottom: 1px solid #D4D4D4;
+    border-block-end: 1px solid #D4D4D4;
     padding: 10px 8px 10px 8px;
     vertical-align: top;
 }
@@ -68,7 +75,7 @@
     background: #00497E;
     color: #FFFFFF;
     padding: 8px 15px;
-    border-bottom: none;
+    border-block-end: none;
     display: inline-block;
     margin: 10px 0px 0px 0px;
 }
@@ -108,18 +115,18 @@
 
 .help-page h1,
 .help-page .h1 {
-    font-size: 36px;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
     line-height: normal;
 }
 
 .help-page h2,
 .help-page .h2 {
-    font-size: 24px;
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
 }
 
 .help-page h3,
 .help-page .h3 {
-    font-size: 20px;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
 }
 
 #body.help-page {
@@ -129,6 +136,78 @@
 }
 
 .help-page a {
-    color: #0000EE;
+    color: #0b4ea2;
     text-decoration: none;
 }
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #0b4ea2;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #00497e; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
+}
+
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
+  :root {
+    color-scheme: light dark;
+    --help-ink:#26313a; --help-line:#d4d4d4; --help-accent:#00497e;
+    --help-warn-bg:#efdca9; --help-warn-ink:#4a3f1d;
+  }
+  .help-page { container-type: inline-size; container-name: help; }
+  .help-page-table { font-variant-numeric: tabular-nums; }
+  .help-page pre.wrapped { overflow-wrap: anywhere; tab-size: 2; }
+  .help-page .sample-content { overflow-x: auto; overscroll-behavior-inline: contain; border-radius: 0 .5rem .5rem .5rem; }
+  .help-page .sample-header { border-radius: .5rem .5rem 0 0; }
+  .help-page .warning-message-container { color: var(--help-warn-ink); border-radius: .5rem; padding-block: .6rem; }
+  .help-page a { text-decoration: underline; text-underline-offset: .15em; }
+  .help-page a:hover { color: var(--help-accent); }
+  @container help (max-width: 640px) {
+    .help-page-table th, .help-page-table td { padding: .5rem .4rem; }
+    .help-page .api-name, .help-page .api-documentation,
+    .help-page .parameter-name, .help-page .parameter-documentation,
+    .help-page .parameter-type, .help-page .parameter-annotations { inline-size: auto; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --help-ink:#dde6ec; --help-line:#33434f; --help-warn-bg:#3a331c; --help-warn-ink:#f0dfae; }
+    #body.help-page { color: var(--help-ink); background:#101820; }
+    .help-page-table, .help-page-table th, .help-page-table td { border-color: var(--help-line); }
+    .help-page-table tbody tr:hover td { background:#1a2833; }
+    .help-page .sample-content { background:#0d151d; border-color: var(--help-line); color:#dde6ec; }
+    .help-page a { color:#7db8e8; }
+  }
+
