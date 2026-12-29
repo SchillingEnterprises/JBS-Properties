@@ -1,3 +1,6 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+
 namespace John_Baxter_Schilling.Models
 {
     /// <summary>
