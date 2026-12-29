@@ -182,7 +182,7 @@
   }
 }
 
-@layer perfection {
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
   :root {
     color-scheme: light dark;
     --help-ink:#26313a; --help-line:#d4d4d4; --help-accent:#00497e;
@@ -210,4 +210,4 @@
     .help-page .sample-content { background:#0d151d; border-color: var(--help-line); color:#dde6ec; }
     .help-page a { color:#7db8e8; }
   }
-}
+
