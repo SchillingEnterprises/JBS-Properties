@@ -109,10 +109,12 @@ namespace John_Baxter_Schilling.Controllers
             {
                 var row = token as JObject;
                 if (row == null) throw new InvalidDataException("Every public property record must be an object.");
+                var address = ReadRequiredText(row, "address", MaxAddressLength);
+                var status = ReadRequiredText(row, "status", MaxStatusLength);
                 listings.Add(new PublicPropertyListing
                 {
-                    Address = ReadRequiredText(row, "address", MaxAddressLength),
-                    Status = ReadRequiredText(row, "status", MaxStatusLength)
+                    Address = address,
+                    Status = status
                 });
             }
             return listings;
