@@ -2,6 +2,7 @@
 
 @{
     ViewBag.Title = "Details";
+    var mapsBrowserKey = Environment.GetEnvironmentVariable("GOOGLE_MAPS_BROWSER_API_KEY");
 }
 
 <h2>Property details</h2>
@@ -12,40 +13,28 @@
         <dl class="row">
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.OfficialAddress)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.OfficialAddress)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyAddressNumber)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyAddressNumber)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyStreetName)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyStreetName)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyCity)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyCity)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyPostalCode)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyPostalCode)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyPurchaseAmount)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyPurchaseAmount)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PurchaseDate)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PurchaseDate)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NamesOnLease)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.NamesOnLease)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumberForTennet)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PhoneNumberForTennet)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PrimaryTennetEmailAddress)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.PrimaryTennetEmailAddress)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CurrentMonthlyRentAmountSignedForThisDwelling)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.CurrentMonthlyRentAmountSignedForThisDwelling)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LeaseRenewalDate)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(model => model.LeaseRenewalDate)</dd>
-
             <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Availability)</dt>
             <dd class="col-sm-9">
                 @if (Model.Availability.HasValue)
@@ -58,5 +47,18 @@
                 }
             </dd>
         </dl>
+    </div>
+    <div class="col-md-8">
+        @if (!String.IsNullOrWhiteSpace(mapsBrowserKey))
+        {
+            <img class="img-fluid rounded property-map-preview"
+                 src="@string.Format("https://maps.googleapis.com/maps/api/streetview?size=800x500&amp;location={0}&amp;key={1}", Uri.EscapeDataString(Model.OfficialAddress), Uri.EscapeDataString(mapsBrowserKey))"
+                 alt="Street view preview near @Model.OfficialAddress"
+                 loading="lazy" />
+        }
+        else
+        {
+            <p class="text-secondary" role="status">Street view preview is unavailable because the map service is not configured.</p>
+        }
     </div>
 </div>
