@@ -16,7 +16,7 @@ These are distinct application concerns retained in one historical repository. T
 
 The property and activity controllers require an authenticated identity; POST operations in the activity tracker now require anti-forgery tokens. Web.config disables debug compilation output and enables basic security headers. See [SECURITY.md](SECURITY.md).
 
-**Authentication still needs configuration.** The repository does not contain a verified sign-in flow or configured identity provider. Anonymous access is blocked by the controller attributes; do not remove those attributes to bypass the login gap. Configure and test a real identity provider before deploying.
+**Authentication still needs configuration.** The repository does not contain a verified sign-in flow or configured identity provider. Anonymous access is blocked by the controller attributes; do not remove those attributes to bypass the login gap. Configure and test a real identity provider before deploying. The identity-provider options, target-host rehearsal, and remaining release gates are staged in [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
 
 The property-management database may hold tenant/contact and financial information and must remain confidential. Never commit populated databases or tenant exports. The tracked `App_Data/property.json` fallback is intentionally public and now contains only the approved `address` and `status` fields. Historical purchase values, dates, Street View URLs/coordinates, and provider references have been removed from the current file. Older Git revisions may still contain those fields and must be treated as publicly exposed; this change does not rewrite repository history.
 
