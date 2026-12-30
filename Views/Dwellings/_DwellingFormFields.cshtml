@@ -8,12 +8,12 @@
             @Html.ValidationMessageFor(model => model.PropertyAddressNumber)
         </div>
         <div class="mb-3">
-            @Html.LabelFor(model => model.Availability, new { @class = "form-label" })
+            @Html.LabelFor(model => model.Availability, new { @class = "form-check-label" })
             @Html.EditorFor(model => model.Availability, new { htmlAttributes = new { @class = "form-check-input" } })
             @Html.ValidationMessageFor(model => model.Availability)
         </div>
         <div class="mb-3">
-            @Html.LabelFor(model => model.CurrentlyRented, new { @class = "form-label" })
+            @Html.LabelFor(model => model.CurrentlyRented, new { @class = "form-check-label" })
             @Html.EditorFor(model => model.CurrentlyRented, new { htmlAttributes = new { @class = "form-check-input" } })
             @Html.ValidationMessageFor(model => model.CurrentlyRented)
         </div>
