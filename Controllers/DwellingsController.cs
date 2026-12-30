@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -17,46 +17,36 @@ namespace John_Baxter_Schilling.Controllers
             _db = new Property();
         }
 
-        // GET: Dwellings
         public ActionResult Index()
         {
-            var dwellings = _db.Dwellings
-                .Select(d => new DwellingViewModel
-                {
-                    Id = d.Id,
-                    PropertyAddressNumber = d.PropertyAddressNumber,
-                    Availability = d.Availability,
-                    CurrentlyRented = d.CurrentlyRented,
-                    PropertyStreetName = d.PropertyStreetName,
-                    PropertyCity = d.PropertyCity,
-                    PropertyPostalCode = d.PropertyPostalCode,
-                    PropertyPurchaseAmount = d.PropertyPurchaseAmount,
-                    PurchaseDate = d.PurchaseDate,
-                    NamesOnLease = d.NamesOnLease,
-                    PhoneNumberForTennet = d.PhoneNumberForTennet,
-                    PrimaryTennetEmailAddress = d.PrimaryTennetEmailAddress,
-                    CurrentMonthlyRentAmountSignedForThisDwelling = d.CurrentMonthlyRentAmountSignedForThisDwelling,
-                    LeaseRenewalDate = d.LeaseRenewalDate,
-                    StateAbbreviation = "KY" // Default per entity model
-                })
-                .ToList();
+            var dwellings = _db.Dwellings.Select(d => new DwellingViewModel
+            {
+                Id = d.Id,
+                PropertyAddressNumber = d.PropertyAddressNumber,
+                Availability = d.Availability,
+                CurrentlyRented = d.CurrentlyRented,
+                PropertyStreetName = d.PropertyStreetName,
+                PropertyCity = d.PropertyCity,
+                PropertyPostalCode = d.PropertyPostalCode,
+                PropertyPurchaseAmount = d.PropertyPurchaseAmount,
+                PurchaseDate = d.PurchaseDate,
+                NamesOnLease = d.NamesOnLease,
+                PhoneNumberForTennet = d.PhoneNumberForTennet,
+                PrimaryTennetEmailAddress = d.PrimaryTennetEmailAddress,
+                CurrentMonthlyRentAmountSignedForThisDwelling = d.CurrentMonthlyRentAmountSignedForThisDwelling,
+                LeaseRenewalDate = d.LeaseRenewalDate,
+                StateAbbreviation = "KY"
+            }).ToList();
 
             return View(dwellings);
         }
 
-        // GET: Dwellings/Details/5
         public ActionResult Details(int? id)
         {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
+            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
             Dwelling dwelling = _db.Dwellings.Find(id);
-            if (dwelling == null)
-            {
-                return HttpNotFound();
-            }
+            if (dwelling == null) return HttpNotFound();
 
             var viewModel = new DwellingViewModel
             {
@@ -77,21 +67,11 @@ namespace John_Baxter_Schilling.Controllers
                 StateAbbreviation = "KY"
             };
 
-            if (viewModel == null)
-            {
-                return HttpNotFound();
-            }
-
             return View(viewModel);
         }
 
-        // GET: Dwellings/Create
-        public ActionResult Create()
-        {
-            return View(new DwellingViewModel());
-        }
+        public ActionResult Create() => View(new DwellingViewModel());
 
-        // POST: Dwellings/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create([Bind(Include = "PropertyAddressNumber,Availability,CurrentlyRented,PropertyStreetName,PropertyCity,PropertyPostalCode,PropertyPurchaseAmount,PurchaseDate,NamesOnLease,PhoneNumberForTennet,PrimaryTennetEmailAddress,CurrentMonthlyRentAmountSignedForThisDwelling,LeaseRenewalDate,StateAbbreviation")] DwellingViewModel viewModel)
@@ -113,30 +93,20 @@ namespace John_Baxter_Schilling.Controllers
                     PrimaryTennetEmailAddress = viewModel.PrimaryTennetEmailAddress,
                     CurrentMonthlyRentAmountSignedForThisDwelling = viewModel.CurrentMonthlyRentAmountSignedForThisDwelling
                 };
-
                 _db.Dwellings.Add(dwelling);
                 _db.SaveChanges();
                 return RedirectToAction("Index");
             }
-
             return View(viewModel);
         }
 
-        // GET: Dwellings/Edit/5
         public ActionResult Edit(int? id)
         {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
+            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             Dwelling dwelling = _db.Dwellings.Find(id);
-            if (dwelling == null)
-            {
-                return HttpNotFound();
-            }
+            if (dwelling == null) return HttpNotFound();
 
-            var viewModel = new DwellingViewModel
+            return View(new DwellingViewModel
             {
                 Id = dwelling.Id,
                 PropertyAddressNumber = dwelling.PropertyAddressNumber,
@@ -153,65 +123,43 @@ namespace John_Baxter_Schilling.Controllers
                 CurrentMonthlyRentAmountSignedForThisDwelling = dwelling.CurrentMonthlyRentAmountSignedForThisDwelling,
                 LeaseRenewalDate = dwelling.LeaseRenewalDate,
                 StateAbbreviation = "KY"
-            };
-
-            return View(viewModel);
+            });
         }
 
-        // POST: Dwellings/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, [Bind(Include = "Id,PropertyAddressNumber,Availability,CurrentlyRented,PropertyStreetName,PropertyCity,PropertyPostalCode,PropertyPurchaseAmount,PurchaseDate,NamesOnLease,PhoneNumberForTennet,PrimaryTennetEmailAddress,CurrentMonthlyRentAmountSignedForThisDwelling,LeaseRenewalDate,StateAbbreviation")] DwellingViewModel viewModel)
+        public ActionResult Edit(int id, [Bind(Include = "PropertyAddressNumber,Availability,CurrentlyRented,PropertyStreetName,PropertyCity,PropertyPostalCode,PropertyPurchaseAmount,PurchaseDate,NamesOnLease,PhoneNumberForTennet,PrimaryTennetEmailAddress,CurrentMonthlyRentAmountSignedForThisDwelling,LeaseRenewalDate,StateAbbreviation")] DwellingViewModel viewModel)
         {
-            if (id != viewModel.Id)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
+            if (!ModelState.IsValid) return View(viewModel);
 
-            if (ModelState.IsValid)
-            {
-                var dwelling = _db.Dwellings.Find(id);
-                if (dwelling == null)
-                {
-                    return HttpNotFound();
-                }
+            var dwelling = _db.Dwellings.Find(id);
+            if (dwelling == null) return HttpNotFound();
 
-                dwelling.PropertyAddressNumber = viewModel.PropertyAddressNumber;
-                dwelling.Availability = viewModel.Availability;
-                dwelling.CurrentlyRented = viewModel.CurrentlyRented;
-                dwelling.PropertyStreetName = viewModel.PropertyStreetName;
-                dwelling.PropertyCity = viewModel.PropertyCity;
-                dwelling.PropertyPostalCode = viewModel.PropertyPostalCode;
-                dwelling.PropertyPurchaseAmount = viewModel.PropertyPurchaseAmount;
-                dwelling.PurchaseDate = viewModel.PurchaseDate;
-                dwelling.NamesOnLease = viewModel.NamesOnLease;
-                dwelling.PhoneNumberForTennet = viewModel.PhoneNumberForTennet;
-                dwelling.PrimaryTennetEmailAddress = viewModel.PrimaryTennetEmailAddress;
-                dwelling.CurrentMonthlyRentAmountSignedForThisDwelling = viewModel.CurrentMonthlyRentAmountSignedForThisDwelling;
-                dwelling.LeaseRenewalDate = viewModel.LeaseRenewalDate;
+            dwelling.PropertyAddressNumber = viewModel.PropertyAddressNumber;
+            dwelling.Availability = viewModel.Availability;
+            dwelling.CurrentlyRented = viewModel.CurrentlyRented;
+            dwelling.PropertyStreetName = viewModel.PropertyStreetName;
+            dwelling.PropertyCity = viewModel.PropertyCity;
+            dwelling.PropertyPostalCode = viewModel.PropertyPostalCode;
+            dwelling.PropertyPurchaseAmount = viewModel.PropertyPurchaseAmount;
+            dwelling.PurchaseDate = viewModel.PurchaseDate;
+            dwelling.NamesOnLease = viewModel.NamesOnLease;
+            dwelling.PhoneNumberForTennet = viewModel.PhoneNumberForTennet;
+            dwelling.PrimaryTennetEmailAddress = viewModel.PrimaryTennetEmailAddress;
+            dwelling.CurrentMonthlyRentAmountSignedForThisDwelling = viewModel.CurrentMonthlyRentAmountSignedForThisDwelling;
+            dwelling.LeaseRenewalDate = viewModel.LeaseRenewalDate;
 
-                _db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-
-            return View(viewModel);
+            _db.SaveChanges();
+            return RedirectToAction("Index");
         }
 
-        // GET: Dwellings/Delete/5
         public ActionResult Delete(int? id)
         {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
+            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             Dwelling dwelling = _db.Dwellings.Find(id);
-            if (dwelling == null)
-            {
-                return HttpNotFound();
-            }
+            if (dwelling == null) return HttpNotFound();
 
-            var viewModel = new DwellingViewModel
+            return View(new DwellingViewModel
             {
                 Id = dwelling.Id,
                 PropertyAddressNumber = dwelling.PropertyAddressNumber,
@@ -228,22 +176,15 @@ namespace John_Baxter_Schilling.Controllers
                 CurrentMonthlyRentAmountSignedForThisDwelling = dwelling.CurrentMonthlyRentAmountSignedForThisDwelling,
                 LeaseRenewalDate = dwelling.LeaseRenewalDate,
                 StateAbbreviation = "KY"
-            };
-
-            return View(viewModel);
+            });
         }
 
-        // POST: Dwellings/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
             Dwelling dwelling = _db.Dwellings.Find(id);
-            if (dwelling == null)
-            {
-                return HttpNotFound();
-            }
-
+            if (dwelling == null) return HttpNotFound();
             _db.Dwellings.Remove(dwelling);
             _db.SaveChanges();
             return RedirectToAction("Index");
@@ -251,10 +192,7 @@ namespace John_Baxter_Schilling.Controllers
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                _db.Dispose();
-            }
+            if (disposing) _db.Dispose();
             base.Dispose(disposing);
         }
     }
